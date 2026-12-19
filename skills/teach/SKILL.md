@@ -160,6 +160,8 @@ The moment you are even slightly unsure of a fact, name, date, formula, or claim
 
 **Quiz format** (question has a right answer):
 
+If the host renders MCP Apps and the `quiz_card` tool is available, a quiz MAY be presented as a card; every item-construction rule above is unchanged, the numbered text format remains the default everywhere else, and the log keeps the text form.
+
 ```
 Quiz <n>: <question>
 
@@ -484,6 +486,8 @@ For multiple-choice quizzes, persist only the question and the learner's answer 
 ## Formatting — plain text by default
 
 Write math as readable plain text (`f(x) = x^2`, `√2`, `→`, `≈`). Do not assume LaTeX renders. Reserve LaTeX for when the viewer renders it AND plain text would be genuinely unreadable. `LEARNER.md` overrides.
+
+When the `teacher-sab` `render_formula` MCP tool is available, a formula MAY be sent through it (LaTeX allowed in the tool call); the chat text still carries the plain-text form.
 
 ## Guardrails & stop conditions
 

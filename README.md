@@ -65,6 +65,42 @@ The installer adds the skill, creates a learner profile template, and prepares
 `study-artifacts/` for session memory. Edit `LEARNER.md` once so the teacher
 knows your background, pace, preferences, and constraints.
 
+## Rich visuals: MCP server + local viewer
+
+These optional tools add a browser surface for formulas, charts, diagrams, and
+study artifacts while the teaching skill remains usable by itself:
+
+- **Text fallback:** MCP tools return readable text for terminal harnesses.
+- **Browser sidecar:** visual calls open in the local viewer at
+  `127.0.0.1:4317`; start it directly with `npx teacher-sab-view`.
+- **Inline UI:** hosts that support MCP Apps can render the tool's HTML
+  resource in chat. Host support varies; text is the guaranteed baseline.
+
+Add the server to Claude Code with:
+
+```sh
+claude mcp add teacher-sab -- npx -y teacher-sab-mcp
+```
+
+For a project-level `.mcp.json` (also a starting point for compatible clients
+such as opencode and VS Code):
+
+```json
+{
+  "mcpServers": {
+    "teacher-sab": {
+      "command": "npx",
+      "args": ["-y", "teacher-sab-mcp"]
+    }
+  }
+}
+```
+
+Run `npx teacher-sab-view --dir .` from the project whose `study-artifacts/`
+you want to inspect. It reads existing Markdown without changing its format
+and binds only to loopback. No LLM, account, API key, or subscription
+connection is used by these tools.
+
 <details>
 <summary><strong>Interactive installation</strong></summary>
 

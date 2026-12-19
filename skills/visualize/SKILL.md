@@ -45,6 +45,8 @@ and viewer can't do SVG).
 
 ## How to author it, per capability
 
+0. **Harness exposes the `teacher-sab` MCP render tools** (`render_diagram`, `render_chart`, `render_formula`): call them with the pruned elements from your brief. They render for the learner (inline, or in the local viewer) and return a receipt. The same discipline holds: prune first, verify what you meant is what was drawn, never publish an unverified picture. If the tool call fails or the tools are absent, fall through to the tiers below.
+
 1. **Harness has a diagram maker subagent or render tool** (e.g.
    `agents/mermaid-maker.md`, `agents/svg-maker.md`, a render-extension): brief
    it with the concrete elements (below), have it render, **look at the result,

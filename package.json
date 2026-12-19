@@ -1,10 +1,12 @@
 {
   "name": "teacher-sab",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "A teaching system that works in any AI harness - opencode, Claude Code, Codex, Cursor, pi, plain chat. The teach skill reads the learner's profile every session, probes before explaining, and spaces review across sessions. Pedagogy by amosblomqvist/learn (forked); harness-agnostic installer and improvements by K1NGS1LVER.",
   "type": "module",
   "bin": {
     "teacher-sab": "bin/cli.js",
+    "teacher-sab-mcp": "bin/mcp.js",
+    "teacher-sab-view": "bin/view.js",
     "course-import": "bin/course-import.js",
     "course-github": "bin/course-github.js",
     "course-web": "bin/course-web.js",
@@ -13,8 +15,8 @@
   "scripts": {
     "prepublishOnly": "npm test",
     "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
-    "test:unit": "bash test/unit-learning-policy.sh && bash test/unit-course-import.sh && bash test/unit-course-github.sh && bash test/unit-course-web.sh && bash test/unit-course-refresh.sh",
-    "test:integration": "bash test/verify-harnesses.sh && bash test/integration-course-import.sh && bash test/integration-course-github.sh && bash test/integration-course-web.sh && bash test/integration-course-refresh.sh",
+    "test:unit": "bash test/unit-learning-policy.sh && bash test/unit-svg-charts.sh && bash test/unit-components.sh && bash test/unit-mcp.sh && bash test/unit-artifacts.sh && bash test/unit-course-import.sh && bash test/unit-course-github.sh && bash test/unit-course-web.sh && bash test/unit-course-refresh.sh",
+    "test:integration": "bash test/verify-harnesses.sh && bash test/integration-view.sh && bash test/integration-course-import.sh && bash test/integration-course-github.sh && bash test/integration-course-web.sh && bash test/integration-course-refresh.sh",
     "test:e2e": "bash test/e2e-install-flow.sh && bash test/e2e-course-import.sh && bash test/e2e-course-github.sh && bash test/e2e-course-web.sh && bash test/e2e-course-refresh.sh",
     "test:eval": "node evals/run.mjs"
   },
@@ -24,6 +26,7 @@
   },
   "files": [
     "bin",
+    "lib",
     "skills",
     "agents",
     "LEARNER.template.md",
