@@ -79,7 +79,7 @@ study artifacts while the teaching skill remains usable by itself:
 Add the server to Claude Code with:
 
 ```sh
-claude mcp add teacher-sab -- npx -y teacher-sab-mcp
+claude mcp add --scope user teacher-sab -- npx --prefix=/tmp -y --package=teacher-sab@latest teacher-sab-mcp
 ```
 
 For a project-level `.mcp.json` (also a starting point for compatible clients
@@ -90,14 +90,16 @@ such as opencode and VS Code):
   "mcpServers": {
     "teacher-sab": {
       "command": "npx",
-      "args": ["-y", "teacher-sab-mcp"]
+      "args": ["--prefix=/tmp", "-y", "--package=teacher-sab@latest", "teacher-sab-mcp"]
     }
   }
 }
 ```
 
-Run `npx teacher-sab-view --dir .` from the project whose `study-artifacts/`
-you want to inspect. It reads existing Markdown without changing its format
+The `/tmp` prefix keeps npm from confusing the teacher-sab source repository
+with the published package while keeping the MCP server's working directory in
+your study project. Run `npx teacher-sab-view --dir .` from the project whose
+`study-artifacts/` you want to inspect. It reads existing Markdown without changing its format
 and binds only to loopback. No LLM, account, API key, or subscription
 connection is used by these tools.
 
