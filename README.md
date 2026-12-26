@@ -133,6 +133,10 @@ Every lesson follows the same shape:
 3. Probe the learner's current understanding.
 4. Research and propose a dependency-aware plan.
 5. Teach one node at a time, motivating each step and checking it immediately.
+   At working and comprehensive depth the teacher also carries a goal contract
+   and a per-node `concept → capability → task consequence` link, paired with
+   one contrasting context. Course mode shows those as a hub ROI table and
+   per-subtopic ROI card. Overview skips the relevance layer.
 6. Close with free recall, one checked transfer task in deeper modes, misses,
    and dated reviews.
 

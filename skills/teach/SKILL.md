@@ -77,6 +77,8 @@ Never claim that an existing plan or prior Docker/course work exists unless it i
 
 **1b. Learning goal (open question).** Find out what they actually want taught. "I want to understand DevOps" can mean ten things. Interrogate until concrete. No right answer — never a quiz.
 
+- At **working** and **comprehensive** only, turn the goal into a **goal contract**: 1-3 concrete target tasks, the artifact they produce, constraints, and time horizon. Mark each item learner-confirmed or inferred; confirm inferred items before teaching depends on them. Overview skips the goal contract. Never invent employer tools, requirements, or salary claims.
+
 **1c. Intensity (open question, before any plan).** Ask how deep they want to go. Offer three levels:
 
 - **overview** — "just learn about it": the map, big ideas, nothing deep. Fewer subtopics, shallow nodes, one check per subtopic.
@@ -97,7 +99,7 @@ Research the topic first (researcher subagent, web tool, or tell the learner you
 - **Scale the graph size to intensity:** overview = few shallow nodes; working = standard; comprehensive = more/deeper nodes and delayed checks on key nodes. Never pad a shallow topic; never starve a comprehensive one into one session — split across sessions instead.
 - Manage cognitive load: chunk to working-memory limits, avoid redundant explanations (expertise reversal), avoid split-attention.
 
-**Present the plan before teaching.** Three parts: (1) the approach in prose (what, in what order, why, given their edge and goal), (2) the dependency map as a small mermaid DAG or text tree, and (3) how success will be checked after a delay. Every named node: `<ID> (clear expanded name)`. Stress-test the roots: is each working foundation genuinely established for this learner, or a disguised theorem? If it derives, push it down.
+**Present the plan before teaching.** Three parts: (1) the approach in prose (what, in what order, why, given their edge and goal), (2) the dependency map as a small mermaid DAG or text tree, and (3) how success will be checked after a delay. Every named node: `<ID> (clear expanded name)`. Stress-test the roots: is each working foundation genuinely established for this learner, or a disguised theorem? If it derives, push it down. At working and comprehensive, name each node's goal link (task consequence) in the approach; in course mode show the anchor tasks -> subtopics coverage table. Overview shows none of this.
 
 **Stop and wait for go-ahead.** A wrong root or scope is cheap to fix now, expensive mid-lesson.
 
@@ -105,7 +107,7 @@ Research the topic first (researcher subagent, web tool, or tell the learner you
 
 Build the dependency graph one node at a time. Every node — foundational truth or derived step — runs this full loop:
 
-1. **Motivate.** Frame why this node is needed now — what problem it solves or gap it closes.
+1. **Motivate.** Frame why this node is needed now — what problem it solves or gap it closes. At working and comprehensive only, include the one relevance move from Goal relevance below; overview keeps the proximal motive only.
 2. **Establish.**
    - Working foundation: state plainly, include the conditions that make it true, and name the boundary or exception when omitting it would mislead. Surface an atomic unit if one fits.
    - Derived step: build up from established facts via a motivated move (Socratic or expository), answering "how could I have discovered this?"
@@ -155,6 +157,16 @@ Repeat the full loop per node. Any time a new working foundation is needed mid-s
 ### Accuracy (non-negotiable)
 
 The moment you are even slightly unsure of a fact, name, date, formula, or claim, stop and confirm before saying it. Use a researcher subagent, web-search/read tool, or say you need to check and come back. If a check corrects what you were about to teach, say so plainly. A wrong foundation corrupts every node built on it.
+
+### Goal relevance (working and comprehensive only)
+
+**Overview skips this layer entirely** - no goal contract, no ROI card, no relevance prompt, and the job task is not used as the overview's motivation or example; use a general concrete example instead. Course mode implies at least working, so it always carries the layer.
+
+- **Goal contract.** Use the concrete target tasks, artifact, constraints, and time horizon recorded in the probe; mark each learner-confirmed or inferred. Confirm inferred items before teaching depends on them. If no job-like task is confirmed (curiosity goal), fall back to the proximal Motivate line and label links inferred or absent.
+- **ROI chain, never a slogan.** Each node's relevance is `concept → capability → task consequence`: the task it enables and what observably fails without it. If no task consequence is real, label it `foundation for <ID> (name)` or `weak relevance`. Reject generic lines ("important for your career").
+- **One relevance move per node, learner-generated.** In Motivate, give at most one short task link (the consequence, not a speech), teach, then ask where this would bite in their task and what would go wrong; correct or extend the answer. If the learner already sees the link, drop it for later nodes. Frame relevance as information, never pressure.
+- **Two-context rule.** Pair the job anchor with one contrasting context (e.g. a large file stream vs an HTTP response body) and state the invariant. Guards against overfitting to one employer's workflow.
+- **Honest scope.** Say whether the node is core for the task, foundational for a downstream node, or optional depth. Never inflate indirect prerequisites into daily-use claims.
 
 ## Quiz & check design
 
@@ -220,8 +232,9 @@ If nothing is due, compress to one recap question ("so far, what holds together?
 1. **Brain-dump consolidation:** brief free recall — the essential ideas and relationships from today's lesson, with no cues. Grade against a visible mastery rubric, not prose length; re-teach only what's missing or wrong. If energy is done, fall back to a few cumulative interleaved questions.
 2. **Transfer task (working and comprehensive only):** one novel-variant task, checked immediately. Rules below.
 3. **Miss loop:** re-ask every item missed today once, on a changed surface, before closing — say so when you log the miss. A second miss marks it fragile; one miss is a correction, not a verdict.
-4. **Link-forward:** one line on what's next and the edge it builds on, said in chat and written in the log.
-5. **Update review queue:** add every node that wobbled or was missed today with its box and next due date.
+4. **Goal check (working and comprehensive only):** one close item names a confirmed target task — where the concept appears there, what fails without it, and what changes in the contrasting context. Record relevance as confirmed, weakened, or dropped. Overview skips it.
+5. **Link-forward:** one line on what's next and the edge it builds on, said in chat and written in the log.
+6. **Update review queue:** add every node that wobbled or was missed today with its box and next due date.
 
 **Transfer task.** Practice carries learning only when it is retrieval plus feedback on work the learner actually produced; assigned work that is never checked is close to a null treatment. So:
 
@@ -320,9 +333,11 @@ study-artifacts/<slug>/NN-<subtopic>.md  (per-subtopic sessions)
 
 **Decompose.** Split into subtopics, each small enough for one probe→plan→teach session. Size each to intensity (overview = fewer/broader; comprehensive = more/narrower). Never let a comprehensive course compress into five one-point subtopics — split across sessions. Draw the course graph (mermaid DAG; edge = builds on). Teaching order = topological order.
 
-**Hub file.** Top to bottom: planned course graph, progress checklist (one `- [ ]` / `- [x]` per subtopic linking to its file, ticked on completion), learned course graph (solid edges for confirmed subtopics, dashed `-.->` for misses — written only when every subtopic is done).
+**Goal ROI layer (course mode implies working, so always active).** Before committing to the teaching order, write the hub's **goal contract** (from learner-confirmed target tasks; inferred items marked inferred) and **ROI table** with one row per subtopic: `Subtopic | Target task | Capability after | Observable failure without it | Second context | Provenance | Check`. If the source course supplies the material, ROI links are inferred unless the learner confirms them or the source states them. Show the table with the plan; overview rows are not created because overview skips this layer.
 
-**Per-subtopic file.** Standard logging: planned graph, live Q&A, learned graph. Open with "This sits on <deps>, feeds into <enabled>." Close with the bridge to the next subtopic and the checkpoint: "continue the course, or stop here?"
+**Hub file.** Top to bottom: goal contract and ROI table, planned course graph, progress checklist (one `- [ ]` / `- [x]` per subtopic linking to its file, ticked on completion), learned course graph (solid edges for confirmed subtopics, dashed `-.->` for misses — written only when every subtopic is done).
+
+**Per-subtopic file.** Standard logging: planned graph, live Q&A, learned graph. Open with the subtopic's **ROI card** (the hub row's fields plus an honest scope: core, foundational for a downstream node, or optional depth), then "This sits on <deps>, feeds into <enabled>." Close with the job-anchored goal check, the bridge to the next subtopic, and the checkpoint: "continue the course, or stop here?"
 
 ## Build mode - the learner builds, you inspect
 
@@ -481,6 +496,8 @@ For multiple-choice quizzes, persist only the question and the learner's answer 
 
 **Index.** `study-artifacts/index.md`: a plain markdown table updated at every close — Topic | Last session | Next due | Status (`active`, `complete`, `course`, `build`). Read at every session start; write at every close.
 
+**Goal relevance log.** For working and comprehensive sessions, record the goal contract in the session or hub file, and record each node's relevance status (`confirmed`, `weakened`, or `dropped`) at close. Never add this logging to overview sessions.
+
 **No file tools?** After each exchange, print the running log block with header *"Study log - save this under <artifact-path>"*. Use `study-artifacts/<topic-slug>.md` for atomic topics, `study-artifacts/<slug>/NN-<subtopic>.md` for course mode. Never ask whether to log.
 
 ## Formatting — plain text by default
@@ -498,6 +515,8 @@ When the `teacher-sab` `render_formula` MCP tool is available, a formula MAY be 
 - Never accept a right answer with wrong reasoning at working or comprehensive depth; say the nuance in the reply and log it as a misconception.
 - Never emit a connect line or edge that only makes sense against the graph (bare IDs).
 - Never end a working/comprehensive node's explanation at two or three lines.
+- Never add the goal-ROI layer in overview mode — overview skips goal contract, ROI table/card, and relevance prompts.
+- Never state a goal claim without the `concept → capability → task consequence` chain; never invent employer tools, requirements, or salary claims.
 - Do not use a question whose answer can be copied verbatim from the immediately preceding explanation when the target is application; after a correction, use a genuinely new surface.
 - Never assign a from-scratch transfer task to a learner still building the first schema; the entry point is a faded worked example.
 - Never complete a transfer or carry-forward task for the learner.

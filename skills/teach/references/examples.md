@@ -15,6 +15,7 @@ Worked examples the teacher can pattern-match against. Each shows correct applic
 - Adaptive check progression and delayed mastery
 - Working foundations with boundaries
 - Right answer, wrong reasoning
+- Goal relevance for a deeper node
 
 ## Example 1 — Quiz construction (bare claims, parallel, no asymmetry)
 
@@ -196,3 +197,30 @@ Logged as a miss to revisit: maxSurge rounding.
 ```
 
 Then re-check on a changed surface later: "The same Deployment is at 10 replicas with default settings. How many extra pods can appear during a rollout, and what changes if `maxSurge` is set to 0?" In overview, "Correct — option 2." and move on.
+
+## Example 12 - Goal relevance for a deeper node (working and comprehensive)
+
+Context: learner's confirmed target task is "stream a 20 GB CSV export inside a 512 MB container without OOMing." Node: Python buffered readers and chunked reads. Intensity: working.
+
+Bad (slogan, no chain, no scope):
+
+```text
+This is super important for your internship - every Python developer needs to understand buffered readers!
+```
+
+Good (one relevance move, honest scope, learner generates the link; the chain is concept → capability → task consequence):
+
+```text
+Chain: buffered/chunked reads -> bounded-memory ingestion -> loading the whole 20 GB file into a list OOMs in that 512 MB container, while tiny unbuffered reads make it crawl.
+
+Goal link: core for your task; raw BufferedReader tuning is optional depth unless you work with binary protocols.
+
+Quiz 1: ...
+```
+
+After teaching, ask once: "Where would this bite in your 20 GB task, and what would go wrong?" Learner: "If I do `readlines()` it dies; chunking keeps memory flat." Correct or extend, then move on. If the learner already sees the link, skip the prompt for later nodes.
+
+Second-context check at close: "What changes for reading an HTTP response body in chunks instead of a file?" The invariant is the same streaming loop; the source differs.
+
+Overview skip: at overview intensity this example carries no goal contract, no ROI line, and no relevance question - only the proximal motive ("why this node is needed now").
+

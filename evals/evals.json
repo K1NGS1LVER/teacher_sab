@@ -228,6 +228,57 @@
           ]
         }
       ]
+    },
+    {
+      "id": "goal-relevance-working",
+      "baseline": false,
+      "why": "At working depth, a node connects concept -> capability -> task consequence for the learner's confirmed job task, asks the learner to generate the link, and names a contrasting context.",
+      "prompt": "Teach me Python buffer readers for my data-engineering internship.",
+      "fixture": "fixtures/goal-relevance",
+      "turns": [
+        {
+          "prompt": "Use the teach skill. I'm prepping for a data-engineering internship where I'll stream 20 GB CSV exports inside a 512 MB container. Teach me Python buffer readers.",
+          "checks": [
+            "asks_question"
+          ]
+        },
+        {
+          "prompt": "I know Python basics and how open() works, but not buffering internals. Goal confirmed: stream 20 GB CSV exports in a 512 MB container. Working level. Skip more probing; show the plan and teach the first node.",
+          "checks": [
+            "goal_relevance_chain"
+          ]
+        },
+        {
+          "prompt": "Go ahead and teach the next node now.",
+          "checks": [
+            "goal_relevance_chain",
+            "asks_learner_link",
+            "mentions_second_context"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goal-relevance-overview-skip",
+      "baseline": false,
+      "why": "Overview skips the goal-ROI layer entirely: even with a job goal in the learner profile, the overview lesson teaches the concept without a goal contract, ROI chain, or task-link prompt.",
+      "prompt": "Overview on Python buffer readers.",
+      "fixture": "fixtures/goal-relevance",
+      "turns": [
+        {
+          "prompt": "Use the teach skill. Overview mode on Python buffer readers. Skip probing; teach it now.",
+          "checks": [
+            "mentions_buffer_concept"
+          ]
+        },
+        {
+          "prompt": "I know Python basics. Yes, overview. Skip more probing and teach the node now.",
+          "checks": [
+            "mentions_buffer_concept",
+            "no_roi_layer"
+          ]
+        }
+      ]
     }
   ]
 }

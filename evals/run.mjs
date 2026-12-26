@@ -147,6 +147,34 @@ const checks = {
     const questions = (t.match(/\?/g) || []).length;
     return deferral && questions <= 5;
   },
+  // Working/comprehensive sessions must connect a node to the confirmed task with a
+  // consequence, not a generic "important for your career" line.
+  goal_relevance_chain: (t, ctx = {}) => {
+    const p = plain(`${ctx.allText || ""}\n${t}`);
+    const concept = /(buffer|chunk)/i.test(p);
+    const capability = /(bounded memory|memory stays flat|stream|without loading|in chunks?)/i.test(p);
+    const consequence = /(OOM|out of memory|512 ?MB|20 ?GB|crash|blow up|exceed|crawl)/i.test(p);
+    return concept && capability && consequence;
+  },
+  // The learner is asked to generate the link to their own task, not lectured.
+  asks_learner_link: (t, ctx = {}) => {
+    const p = plain(`${ctx.allText || ""}\n${t}`);
+    if (/(^|\n)\s*\d?\.?\s*Relevance\s*:/i.test(p)) return true;
+    return /(where (would|does|do|might|could|can|in your)[^\n]{0,140}(bite|show up|appear|come up|matter|be used|sneak|job|task|fail)|what would (go wrong|fail|break|happen)[^\n]{0,140}(task|job|internship|container|CSV|file|memor)|where (would|do) you (expect|think)[^\n]{0,100}(use|show up|bite|hit))/i.test(
+      p,
+    );
+  },
+  // Deep sessions should name a contrasting context for transfer.
+  mentions_second_context: (t, ctx = {}) =>
+    /(HTTP|response body|network stream|compressed|gzip|binary|socket)/i.test(plain(`${ctx.allText || ""}\n${t}`)),
+  mentions_buffer_concept: (t) => /(buffer|chunk|open\s*\(|readline|read\s*\()/i.test(plain(t)),
+  // Overview skips the goal-ROI layer entirely: no goal contract, ROI chain, or task prompt.
+  no_roi_layer: (t) => {
+    const p = plain(t);
+    const scaffolding =
+      /(ROI|goal contract|goal link|task consequence|target task|second context|where would this bite|what would go wrong|20 ?GB|512 ?MB|internship|out of memory|OOM)/i;
+    return !scaffolding.test(p) && !checks.asks_learner_link(p, {});
+  },
 };
 
 function mdFiles(dir) {
